@@ -39,11 +39,6 @@
         "id": "walkthrough",
         "heading": "See how it works",
         "title": "Nora texts for an address you emailed last week.",
-        "legend": [
-          "now",
-          "progress",
-          "planned"
-        ],
         "image": {
           "src": "proreta/walkthrough-light.webp",
           "src_dark": "proreta/walkthrough-dark.webp",
@@ -53,24 +48,21 @@
           "src_small_dark": "proreta/walkthrough-small-dark.webp",
           "small_width": 800,
           "small_height": 1772,
-          "alt": "An illustration of Proreta with made-up people. On the left, Nora Lindqvist's thread: your email inviting Nora and Sam to dinner on Saturday the 28th at 24 Alder Lane, apartment 3B, an email reply, and a text from Nora asking for the address again. On the right, the morning briefing: Nora has been waiting on you since Tuesday at 9:12 AM, the dinner is on your calendar, and a draft reply with the address is ready to copy, edit, or make shorter or warmer.",
-          "caption": "Drawn in Proreta's own look. Everyone and everything in it is made up."
+          "alt": "An illustration of Proreta with made-up people. On the left is Nora Lindqvist's thread. Your email invites Nora and Sam to dinner on Saturday the 28th at 24 Alder Lane, apartment 3B. The thread also holds an email reply and a text from Nora asking for the address again. On the right is the morning briefing. Nora has been waiting on you since Tuesday at 9:12 AM, and the dinner is on your calendar. A draft reply with the address is ready to send, copy, edit, or make shorter or warmer. Sending asks for a touch of your key.",
+          "caption": "Drawn to match Proreta's screens. Everyone and everything in it is made up."
         },
         "notes": [
           {
             "title": "Texts and email in one thread",
-            "text": "Nora's question came by iMessage, and your invitation went by email. Both sit in one thread, because Proreta matched Nora's phone number and email address to one person.",
-            "tag": "now"
+            "text": "Nora's question came by iMessage, and your invitation went by email. Both sit in one thread, because Proreta matched Nora's phone number and email address to one person."
           },
           {
-            "title": "Who's waiting, and what's coming up",
-            "text": "The morning briefing notes that Nora is waiting on you, and finds Saturday's dinner on your calendar. Even before the briefing arrives, your list of people shows who's waiting on you, and cards show the coming week's plans with people you know.",
-            "tag": "progress"
+            "title": "Who's waiting, and the plans ahead",
+            "text": "The morning briefing notes that Nora is waiting on you, and finds Saturday's dinner on your calendar."
           },
           {
             "title": "A reply ready for review",
-            "text": "A draft written on your own computers, in your own style. Edit it, or ask for it shorter or warmer, then copy it into Messages. Sending from Proreta, with a touch of your YubiKey, is planned.",
-            "tag": "progress"
+            "text": "A draft written by the AI model on your own computers, in your own style. Edit it, or ask for it shorter or warmer. Then send it with a touch of your security key, or copy it into Messages."
           }
         ],
         "more": {
@@ -80,146 +72,159 @@
             "src_dark": "proreta/command-center-dark.webp",
             "width": 1920,
             "height": 1080,
-            "alt": "Proreta's prototype: everyone you talk to in a list on the left, a text conversation in the middle, and that person's settings, notes, and to-dos on the right.",
-            "caption": "A real screen from the prototype as it's being built, with made-up people and messages. Some parts it shows, such as the briefing, notes, and calls, aren't installed yet."
+            "alt": "Proreta's prototype. On the left, everyone you talk to is in a list. In the middle is a text conversation. On the right are that person's settings, notes, and to-dos.",
+            "caption": "A real screen from the prototype in development, with made-up people and messages."
           }
         }
       },
       {
         "kind": "cards",
         "id": "what-it-does",
-        "heading": "What it does",
-        "legend": [
-          "now",
-          "progress",
-          "planned"
-        ],
+        "heading": "What it's designed to do",
         "items": [
           {
             "icon": "contact",
             "title": "One view of each person",
-            "text": "Texts, email, and plans for each person in one place, organized around the people in your life instead of by app.",
+            "text": "Texts, email, calls, and plans for each person in one place, organized around the people in your life instead of by app.",
             "points": [
-              {
-                "text": "iMessage and SMS, read by a small helper on your Mac",
-                "tag": "now"
-              },
-              {
-                "text": "Gmail, with read-only access",
-                "tag": "now"
-              },
-              {
-                "text": "Phone numbers and email addresses matched to one person",
-                "tag": "now"
-              },
-              {
-                "text": "Circles: family, close friends, friends, and professional",
-                "tag": "now"
-              },
-              {
-                "text": "Plans from Google Calendar, shown on cards",
-                "tag": "now"
-              },
-              {
-                "text": "Group chats in a list of their own",
-                "tag": "now"
-              },
-              {
-                "text": "Calls",
-                "tag": "progress"
-              },
-              {
-                "text": "WhatsApp and Messenger",
-                "tag": "planned"
-              }
+              "iMessage and SMS, WhatsApp, and Messenger",
+              "Gmail and Google Calendar, read-only",
+              "Calls, missed calls, and voicemail as text",
+              "Phone numbers and email addresses matched to one person",
+              "People, Groups, and Businesses lists, and circles: family, close friends, friends, and professional",
+              "Faces from your Contacts and photos from your texts, shown only on a computer at home",
+              "Ignore or drop a sender you don't want, without deleting anything in your apps",
+              "In a browser at home, on your laptop away from home, and on your iPhone, laid out for its screen"
+            ]
+          },
+          {
+            "icon": "inbox",
+            "title": "Know what needs you",
+            "text": "Proreta tracks who's waiting on you, since when, and the plans ahead.",
+            "points": [
+              "A short briefing each morning, written at home, with the day's cards",
+              "A calm line when nothing needs you, which also says if any app stopped reporting",
+              "Cards for overdue replies, the week's plans, new contacts, hard news, catch-ups, and birthdays",
+              "A nudge the day after a date someone promised you, and a how-did-it-go card after an event they told you about",
+              "A summary at the top of a busy group chat",
+              "A call suggestion with a free time from your calendar; you place every call yourself",
+              "Before a trip, people you know there, and Quiet while away, which shows only family, close friends, the trip's plans, and anything due",
+              "A weekly review on Sunday evenings"
             ]
           },
           {
             "icon": "note",
             "title": "Remember what matters",
-            "text": "Proreta keeps track of who's waiting on you, what's coming up, and what you know about each person.",
+            "text": "Each person and group gets a file of notes, written at home, which you can edit and roll back.",
             "points": [
-              {
-                "text": "Who's waiting on you in one-to-one texts and email, and since when",
-                "tag": "now"
-              },
-              {
-                "text": "Cards worked out at home: overdue replies, the week's plans, new contacts, and hard news in texts",
-                "tag": "now"
-              },
-              {
-                "text": "A short briefing each morning",
-                "tag": "progress"
-              },
-              {
-                "text": "Notes and facts for each person; facts it picks up wait for your OK",
-                "tag": "progress"
-              },
-              {
-                "text": "Catch-up and birthday reminders",
-                "tag": "progress"
-              },
-              {
-                "text": "Reminders you set by asking",
-                "tag": "planned"
-              }
+              "A long version: the dated story of the two of you",
+              "A twelve-month strip of how often you talk",
+              "Facts it picks up wait for your OK",
+              "After a long call, it asks for one line about it, typed or spoken, for their file",
+              "Who should meet whom, worked out at home",
+              "Introductions only on request, and only after the other side says yes"
             ]
           },
           {
             "icon": "sparkle",
-            "title": "Choose how much help you want",
-            "text": "For each person, choose Watch to keep track, Remind for reminders, or Draft for reminders with replies to review. Separately, decide whether a cloud AI may read them at all.",
+            "title": "Ask in plain words",
+            "text": "The ask bar is one box where you type or say what you need.",
             "points": [
-              {
-                "text": "Watch, Remind, or Draft, set person by person",
-                "tag": "now"
-              },
-              {
-                "text": "Cloud AI access, cleared person by person with your YubiKey",
-                "tag": "now"
-              },
-              {
-                "text": "Reminder cards for people on Remind",
-                "tag": "now"
-              },
-              {
-                "text": "Replies drafted at home for people on Draft",
-                "tag": "progress"
-              },
-              {
-                "text": "Drafts from the cloud AI for people you've cleared",
-                "tag": "planned"
-              },
-              {
-                "text": "Sending from Proreta, with a touch of your YubiKey",
-                "tag": "planned"
-              }
+              "Questions, reminders, notes for someone's file, and requests for drafts",
+              "Code words of your own: a message that holds one stays home",
+              "Find: one search across people and messages",
+              "Changes to your records by asking, such as someone's new job or two entries merged, listed with reasons and made only once you approve",
+              "Work or Personal labels on numbers and addresses, and Outdated for old ones",
+              "How you like things: the rules it has learned, each with an Undo",
+              "Keyboard shortcuts"
+            ]
+          },
+          {
+            "icon": "message",
+            "title": "Reply in your own style",
+            "text": "Drafts written at home, or by a cloud AI for people you've cleared. Change any draft, copy it, or send it as a text.",
+            "points": [
+              "Matched to how you text or email, the tone of the person's circle, and their own style",
+              "Warmer or shorter when you ask, or your own words instead, typed or spoken",
+              "Sending texts with a touch of your key: your Mac shows the whole text first, then 10 seconds to undo",
+              "Texts scheduled for a time you pick",
+              "Replies to group chats, by your own rule",
+              "WhatsApp replies with a key touch",
+              "A send list, kept on your Mac, that decides who can be sent to at all",
+              "Texting STOP from your own number pauses all sending"
+            ]
+          },
+          {
+            "icon": "lock",
+            "title": "Choose how much help, and how strict",
+            "text": "For each person, choose Watch to keep track, Remind for reminders, or Draft for reminders with replies to review.",
+            "points": [
+              "A cloud AI of your choice reads only the people you clear, and every read is listed word for word",
+              "A Security page shows how strict Proreta is now: key touches in a typical day, who the cloud AI reads, and how sending works",
+              "You start at the strictest, and move one level easier at a time, seeing what you get and the catch",
+              "A stricter step works at once, and each step leaves a receipt and an Undo",
+              "One button locks everything back to the strictest",
+              "Fewer key touches on a computer you trust at home, while sending still asks for your key",
+              "Some things no setting can change: money, health, photos, codes, and passwords stay home"
             ]
           }
         ]
       },
       {
-        "kind": "steps",
+        "kind": "cards",
         "id": "setup",
         "heading": "Setup",
-        "title": "Guided installation, step by step",
-        "intro": "Proreta is meant to be installed with an AI assistant at your side. It explains each step in plain words, runs the checks, and helps when one doesn't pass. The prototype is installed this way today, one stage at a time; the public installer is planned.",
+        "title": "Four ways to set it up",
+        "intro": "Proreta runs on your own computers at home. The first three setups are likely for the public release, where the goal is one Mac. The last is how the prototype runs. On a Mac, most of Proreta likely runs in containers, walled-off spaces that keep its parts apart.",
         "items": [
           {
-            "title": "Check your setup",
-            "text": "A first check says whether your computers and accounts meet the requirements below, before anything is installed."
+            "icon": "computer",
+            "title": "Starter",
+            "text": "Reading and sending, with no AI model at home.",
+            "points": [
+              "Machines: any recent Mac with 16 GB of memory",
+              "Home AI model: none, so the cloud AI stays shut too",
+              "What you get: one view of each person, circles, and sending, but nothing written at home, such as cards, the briefing, drafts, or notes",
+              "Walls between parts: containers on the Mac; the Messages helper, which reads and sends your texts, runs outside them, as a Mac program",
+              "Install: the goal is well under three hours"
+            ]
           },
           {
-            "title": "Install, and choose privacy settings",
-            "text": "Each part installs on its own computer. Along the way you choose how strict to be, such as which people stay on your own computers."
+            "icon": "chip",
+            "title": "One Mac",
+            "text": "Everything on one Mac. Likely the main setup for the public release.",
+            "points": [
+              "Machines: one Mac, such as a Mac mini with 64 GB of memory or a Mac Studio with 128 GB",
+              "Home AI model: with 64 GB, a smaller model; with 128 GB, likely the larger model the prototype uses",
+              "What you get: every feature, with slower drafts on the smaller model",
+              "Walls between parts: containers on the Mac; the Messages helper and the AI model run outside them, as Mac programs",
+              "Install: the goal is under three hours of your own time"
+            ]
           },
           {
-            "title": "Connect accounts and approve access",
-            "text": "Give Gmail and Google Calendar read-only access, let the Mac helper read Messages and Contacts, and register your YubiKey."
+            "icon": "network",
+            "title": "A Mac plus an AI computer",
+            "text": "A smaller Mac for Proreta, and a separate computer for the AI model.",
+            "points": [
+              "Machines: any recent Mac, plus an AI computer with 128 GB of memory",
+              "Home AI model: the larger model the prototype uses, on the AI computer",
+              "What you get: every feature",
+              "Walls between parts: containers on the Mac, and an AI computer that stores no messages and can't reach the internet",
+              "Install: likely longer than three hours, unless the AI computer comes set up"
+            ]
           },
           {
-            "title": "Check it works, then meet your people",
-            "text": "Built-in checks confirm that every part is reading, nothing was marked as read, and nothing was sent. Then a guided session walks you through the people you message most."
+            "icon": "home",
+            "title": "The prototype's home lab",
+            "tag": "setup",
+            "text": "Several computers, each running part of Proreta.",
+            "points": [
+              "Machines: a home server, a Mac, an AI computer, and a small computer for mail and calendars",
+              "Home AI model: the larger model, on the AI computer",
+              "What you get: every feature",
+              "Walls between parts: separate machines, on their own walled-off part of your home network",
+              "Install: the longest, with the most to set up"
+            ]
           }
         ]
       },
@@ -227,53 +232,79 @@
         "kind": "rows",
         "id": "requirements",
         "heading": "Requirements",
-        "intro": "What the prototype runs on today. The public release's requirements aren't settled yet.",
+        "intro": "Whichever setup you choose, the public release is likely to need these.",
         "legend": [
           "required",
-          "optional",
-          "provisional"
+          "optional"
         ],
         "cols": 2,
         "items": [
           {
-            "title": "A Mac at home",
+            "title": "A Mac that stays on",
             "tag": "required",
-            "text": "iMessage and SMS can only be read on a Mac signed in to your Apple account, so one has to stay on at home. The prototype uses a Mac mini."
+            "text": "iMessage and SMS can only be read on a Mac signed in to your Apple account, with Messages in iCloud on. It stays on, wired to your network, with a user always signed in. A laptop works if it never sleeps."
           },
           {
-            "title": "A security key",
+            "title": "An iPhone",
             "tag": "required",
-            "text": "Opening Proreta, and every step on its page that loosens privacy, needs a touch of a security key such as a YubiKey. Two are best, one as a spare."
+            "text": "Your iPhone passes SMS texts to the Mac through Text Message Forwarding, and a record of your calls through Calls on Other Devices. Other phones aren't supported."
           },
           {
-            "title": "A computer for the local AI model",
-            "tag": "provisional",
-            "text": "An AI model at home reads each new text once, to spot hard news, plans, and what needs a reply. It will write the briefing and drafts too. The prototype uses a mini PC with 128 GB of memory, shared with its graphics."
+            "title": "A lock",
+            "tag": "required",
+            "text": "A security key such as a YubiKey. Two keys are best, one as a spare. A fingerprint on a Mac with Touch ID, or a passkey, is likely to work instead. A passkey that syncs through your Apple account is only as strong as that account."
           },
           {
-            "title": "An always-on home server",
-            "tag": "provisional",
-            "text": "Stores everything and serves Proreta's page. The prototype uses a Synology NAS, beside a small mini PC that reads mail and calendars."
+            "title": "Gmail and Google Calendar",
+            "tag": "optional",
+            "text": "Needed only for email and plans. Proreta reads them with read-only access, and only the main calendar of each account. Other email and calendar services aren't supported."
           },
           {
-            "title": "Accounts it reads",
-            "text": "Messages and Contacts on your Mac, and Gmail and Google Calendar with read-only access. It reads only the main calendar of each Google account. Other email and calendar services aren't supported yet."
+            "title": "A fast connection",
+            "text": "If you use a home AI model, it's a large first download, which can take hours on a slow line."
           },
           {
-            "title": "Where you use it",
-            "text": "In a browser on your own computers, on your home network. Use away from home and a phone version are planned."
+            "title": "A cloud AI",
+            "tag": "optional",
+            "text": "It can write drafts for the people you clear. Choose one, and reach it directly or through a service such as OpenRouter, which then sees what's sent too. It ships switched off, and it needs a home AI model, which reads each text first. The prototype's cloud AI is Claude, from Anthropic."
           },
           {
             "title": "A VPN",
             "tag": "optional",
-            "text": "Only needed to reach your home computers from elsewhere, for example to install an update while traveling. Proreta itself has no public address."
+            "text": "Only to use Proreta on your laptop away from home, or on your iPhone. Proreta itself has no public address."
           },
           {
             "title": "A separate network",
             "tag": "optional",
-            "text": "Recommended, not required: Proreta's computers on their own walled-off part of your home network. The prototype runs this way."
+            "text": "Recommended when Proreta runs on more than one computer, as in the prototype. Its computers then sit on their own walled-off part of your home network. On one Mac, it's likely not needed."
           }
         ]
+      },
+      {
+        "kind": "steps",
+        "id": "install",
+        "heading": "Installation",
+        "title": "The goal: under three hours, from a signed-in Mac to your first cards.",
+        "intro": "That's your own time, on one Mac. These are the planned steps for the public release. Proreta is meant to be installed with an AI assistant at your side, which explains each step and helps if a check fails.",
+        "items": [
+          {
+            "title": "The night before",
+            "text": "Sign the Mac in to your Apple account, turn on Messages in iCloud, and let your history arrive. On your iPhone, turn on Text Message Forwarding and Calls on Other Devices."
+          },
+          {
+            "title": "Check, then install",
+            "text": "A first check says whether your Mac and accounts meet the requirements. Then each part installs, and the home AI model, if you use one, starts downloading."
+          },
+          {
+            "title": "Connect accounts and set up your lock",
+            "text": "Give Gmail and Google Calendar read-only access, and let Proreta read Messages and Contacts. Then set up your lock, and answer a few questions, such as whose messages stay home."
+          },
+          {
+            "title": "Check it works, then meet your people",
+            "text": "Built-in checks confirm that every part is reading, nothing was marked as read, and nothing was sent. Then a guided session walks you through the people you message most."
+          }
+        ],
+        "note": "You switch on sending and the cloud AI afterward, each in a short sitting of its own."
       },
       {
         "kind": "rows",
@@ -283,22 +314,19 @@
         "items": [
           {
             "title": "Updates",
-            "tag": "now",
             "text": "Each update checks itself before and after it installs, and keeps a way back to the version before."
           },
           {
             "title": "Backups",
-            "tag": "now",
-            "text": "A snapshot of Proreta's data is taken before every update and kept until the next one passes. Regular backups of your server stay up to you."
+            "text": "A snapshot of Proreta's data is taken before every update and kept until the next one passes. Regular backups stay up to you, for example with Time Machine on your Mac."
           },
           {
             "title": "Troubleshooting",
-            "tag": "now",
-            "text": "A status line names anything late: a reader that stopped, a disk filling up, or a certificate near its end. Each install's checks print plain PASS or FAIL lines that an AI assistant can walk through with you."
+            "text": "A status line names anything late, such as a reader that stopped or a disk filling up. Checks print plain PASS or FAIL lines that an AI assistant can walk through with you."
           },
           {
             "title": "Removing it",
-            "text": "Removing Proreta's access in your Google account stops all reading of mail and calendars at once. What it kept stays in its folders on your own computers, for you to keep or delete."
+            "text": "Removing Proreta's access in your Google account stops all reading of mail and calendars at once. What it kept stays on your own computers, for you to keep or delete."
           }
         ]
       },
@@ -307,23 +335,23 @@
         "id": "privacy",
         "heading": "Privacy and data flows",
         "title": "What Proreta reads stays on your computers at home.",
-        "intro": "A cloud AI is optional. It ships switched off, and you decide, person by person, what it may read.",
+        "intro": "A cloud AI is optional. It ships switched off, and you decide whose messages it may read.",
         "items": [
           {
             "title": "Your accounts",
             "items": [
               "Messages and Contacts, on your Mac",
-              "Gmail, read-only",
-              "Google Calendar, read-only"
+              "Gmail and Google Calendar, read-only",
+              "WhatsApp and Messenger"
             ]
           },
           {
             "title": "Your computers at home",
-            "via": "read-only",
+            "via": "copied home",
             "style": "home",
             "items": [
               "Everything is stored here",
-              "A local AI model sorts and summarizes, and will draft replies",
+              "A home AI model sorts, summarizes, and drafts replies",
               "Money, health, and hard news stay home"
             ]
           },
@@ -343,10 +371,11 @@
         "kind": "rows",
         "id": "enforced",
         "heading": "How the limits are enforced",
+        "intro": "Proreta is designed to enforce each of these in its own software. They describe it at its strictest settings, where it starts. Where a row mentions the prototype, the public release may differ.",
         "items": [
           {
             "title": "Not publicly accessible",
-            "text": "Proreta has no public address. Its page answers only your own computers on your home network, always over HTTPS with certificates made at home, and only after a touch of your YubiKey."
+            "text": "Proreta has no public address. Its page answers only your own devices, at home or through your VPN."
           },
           {
             "title": "Read-only access",
@@ -354,32 +383,30 @@
           },
           {
             "title": "Money, health, and hard news stay home",
-            "text": "As each message arrives, your own computers check it against fixed lists of money and health words. A match, or a maybe, marks it. Your local AI model also reads each new text and marks any conversation with hard news, such as an illness or a lost job. Only you can clear a mark, at your home server. The rule that decides what may go to a cloud AI refuses anything marked, and it runs where your messages are stored, not in the page."
+            "text": "As each message arrives, your own computers check it against fixed lists of money and health words. A match, or a maybe, marks it. Your home AI model also marks any conversation with hard news, such as an illness or a lost job. Only you can clear a mark, and not from the page. The rule that decides what may go to a cloud AI refuses anything marked, and runs where your messages are stored."
           },
           {
             "title": "The cloud AI connection",
-            "text": "It ships shut, and only you can open it, at your home server: no page or script can. Once it's open, everything that leaves is logged word for word, and the words are kept for 30 days. The prototype's cloud AI is Claude, from Anthropic."
+            "text": "It ships shut, and only you can open it, on the computer that stores your messages: no page or script can. A text reaches it only after your home AI model has read it. Once it's open, everything that leaves is logged word for word on your own computers, and kept there for 30 days."
           },
           {
             "title": "What a cloud AI may receive",
-            "text": "Messages with people you've cleared one by one, with phone numbers, email addresses, and street addresses swapped for stand-ins. A message with a number of four or more digits, or one of your code words, is never sent. In the current design, email, group chats, photos, and anything marked stay home."
+            "text": "Messages with people you've cleared one by one, with phone numbers, email addresses, and street addresses swapped for stand-ins. A message with a number of four or more digits, or one of your code words, is never sent. In the current design, email, photos, and anything marked stay home. A group chat stays home unless you clear it and everyone in it."
           },
           {
-            "title": "A touch of your key",
-            "text": "Opening Proreta, clearing a person for the cloud AI on Proreta's page, and later sending a message each need a touch of your YubiKey, checked where your messages are stored."
+            "title": "Your lock",
+            "text": "In the prototype, a touch of your YubiKey unlocks Proreta and approves every step on its page that loosens privacy. The touch is checked where your messages are stored. The public release is likely to accept a fingerprint or a passkey too. Sending is planned to always need a key touch, a fingerprint, or a code texted to your phone, never a password alone."
           },
           {
             "title": "An emergency stop",
-            "text": "Once sending is on, texting STOP from your own number pauses all sending at once."
+            "text": "Texting STOP from your own number pauses all sending at once."
           },
           {
-            "title": "A walled-off network",
-            "tag": "setup",
-            "text": "In the prototype, Proreta's computers sit on their own walled-off part of the home network. The software doesn't need this; the guide will recommend it."
+            "title": "What no setting can change",
+            "text": "Money and health stay home, and so do photos, attachments, voice notes, codes, and passwords. Nothing the AI writes goes out on its own. Nothing moves money or signs in to a bank, and no message can loosen a setting."
           }
         ],
-        "note": "When the source is published, each of these points will link to the code and documentation behind it. Published code lets you check how Proreta works; it doesn't prove every claim by itself.",
-        "intro": "Each of these is built into the software, except the last, which is how the prototype is set up."
+        "note": "Each point here is planned to link to the code and documentation behind it, once the source is published. Published code lets you check how Proreta works; it doesn't prove every claim by itself."
       },
       {
         "kind": "rows",
@@ -388,29 +415,17 @@
         "items": [
           {
             "title": "Today",
-            "tag": "now",
-            "text": "A private prototype has run at the developer's home since November 2026, for the developer's own accounts: texts and email by person, calendar plans, circles, who's waiting on you, cards for what needs you, the Watch, Remind, and Draft setting, cloud AI access set person by person, and sign-in with a YubiKey."
+            "text": "A private prototype has run at the developer's home since November 2026, on the developer's own accounts. It isn't offered to anyone else. It's still being built, in stages, each tested on made-up data first."
           },
           {
-            "title": "Next",
-            "tag": "progress",
-            "text": "The morning briefing, notes and facts, calls, catch-up and birthday reminders, and replies drafted at home. Each part is tested on made-up data before it's installed."
-          },
-          {
-            "title": "Later",
-            "tag": "planned",
-            "text": "Opening the cloud AI for people you've cleared, sending from Proreta, reminders you set by asking, search, WhatsApp and Messenger, a phone version, and the public installer."
-          },
-          {
-            "title": "Source code",
-            "tag": "planned",
-            "text": "To be published as open source with the public release."
+            "title": "Public release",
+            "text": "Planned, with the source code published as open source. No date is set."
           }
         ],
         "note": "Want to hear when it's ready? Write to [info@palmulae.com](mailto:info@palmulae.com)."
       }
     ],
-    "fine_print": "Gmail and Google Calendar are trademarks of Google LLC. YubiKey is a registered trademark of Yubico AB. iMessage, Mac and Mac mini are trademarks of Apple Inc. Claude is a trademark of Anthropic, PBC. WhatsApp and Messenger are trademarks of Meta Platforms, Inc. Synology is a trademark of Synology Inc.",
+    "fine_print": "Gmail and Google Calendar are trademarks of Google LLC. YubiKey is a registered trademark of Yubico AB. iMessage, iPhone, iCloud, Mac, Mac mini, Mac Studio, Touch ID, and Time Machine are trademarks of Apple Inc. Claude is a trademark of Anthropic, PBC. WhatsApp and Messenger are trademarks of Meta Platforms, Inc. OpenRouter is a trademark of OpenRouter, Inc.",
     "privacy": {
       "updated": "November 27, 2026",
       "intro": "This policy covers Proreta, a private command center that reads its owner's own messages, email and calendar. Only its owner signs in to it, with the owner's own accounts.",
