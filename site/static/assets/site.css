@@ -195,7 +195,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 /* Sections */
 .section { display: grid; gap: 1.5rem; }
 .section-head { display: grid; gap: .4rem; padding-top: 1rem; border-top: 1px solid var(--ink); }
-.section-head h2 {
+.section-head :is(h2, h3) {
   margin: 0;
   font-family: var(--font-mono);
   font-weight: 500;
@@ -408,8 +408,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   background: color-mix(in srgb, var(--accent) 9%, transparent);
 }
 .feature-icon .icon { width: 1.375rem; height: 1.375rem; }
-.feature h3 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.45rem; line-height: 1.1; }
-.feature p { margin: 0; color: var(--ink-soft); font-size: .95rem; line-height: 1.55; }
+.feature :is(h3, h4) { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.45rem; line-height: 1.1; }
+.feature p { margin: 0; color: var(--ink-soft); font-size: .95rem; line-height: 1.55; text-wrap: pretty; }
 .biz-prose { max-width: 44rem; }
 .biz-foot { display: grid; gap: .6rem; margin-top: 2.5rem; }
 .fine-print { margin: .4rem 0 0; max-width: 44rem; font-size: .78rem; line-height: 1.5; color: var(--ink-soft); }
@@ -517,6 +517,18 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .action:hover { background: var(--ink); color: var(--paper); }
 .action-primary { background: var(--accent); border-color: var(--accent); color: var(--paper); }
 .action-primary:hover { background: color-mix(in srgb, var(--accent) 84%, var(--paper)); border-color: transparent; color: var(--paper); }
+/* A quieter text link beside the main action, for readers who want the details */
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .28em;
+}
+.action-link:hover { text-decoration-thickness: 2px; }
 
 /* Blocks: the titled sections of an app's page */
 .biz-hero + .biz-section { margin-top: 1.75rem; }
@@ -529,7 +541,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   line-height: 1.1;
   text-wrap: balance;
 }
-.block-intro { max-width: 44rem; font-size: 1.05rem; color: var(--ink-soft); }
+.block-intro { max-width: 44rem; font-size: 1.05rem; color: var(--ink-soft); text-wrap: pretty; }
 .block-note { max-width: 44rem; font-size: .9rem; color: var(--ink-soft); }
 .block .shot { margin-top: .25rem; }
 
@@ -596,21 +608,21 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   font-size: .8rem;
   font-weight: 500;
 }
-.note h3 { margin: .1rem 0 0; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.15; }
+.note :is(h3, h4) { margin: .1rem 0 0; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.15; }
 .note p { margin: .35rem 0 .6rem; font-size: .95rem; line-height: 1.55; color: var(--ink-soft); }
 .more { padding-top: .9rem; border-top: 1px solid var(--rule); }
-.more summary { width: max-content; max-width: 100%; cursor: pointer; color: var(--accent); font-weight: 500; }
+.more summary { width: fit-content; max-width: 100%; cursor: pointer; color: var(--accent); font-weight: 500; }
 .more[open] summary { margin-bottom: .9rem; }
 .more .shot { margin: 0; }
 
 /* Cards with short points, grouped under their tags */
-.block-cards .feature h3 { font-size: 1.6rem; }
+.block-cards .feature :is(h3, h4) { font-size: 1.6rem; }
 .block-cards .feature > p { font-size: 1rem; color: var(--ink); }
 .feature-tag { margin: 0 0 .3rem; }
 .points { display: grid; gap: .9rem; margin-top: .8rem; padding-top: .95rem; border-top: 1px solid var(--rule); }
 .points-group { display: grid; gap: .45rem; }
 .points-head { margin: 0; }
-.points ul { margin: 0; padding-left: 1.05rem; display: grid; gap: .3rem; font-size: .92rem; line-height: 1.45; }
+.points ul { margin: 0; padding-left: 1.05rem; display: grid; gap: .3rem; font-size: .92rem; line-height: 1.45; text-wrap: pretty; }
 .points li::marker { color: var(--ink-soft); }
 
 /* Numbered steps */
@@ -625,8 +637,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 @media (max-width: 860px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .steps { grid-template-columns: minmax(0, 1fr); } }
 .step { display: grid; align-content: start; gap: .4rem; padding-top: .75rem; border-top: 1px solid var(--ink); }
-.step-n { font-family: var(--font-display); font-weight: 500; font-size: 2.5rem; line-height: 1; color: var(--accent); }
-.step h3 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.15; }
+.step-n { font-family: var(--font-display); font-weight: 500; font-size: 2.5rem; line-height: 1; color: var(--accent); font-variant-numeric: lining-nums; }
+.step :is(h3, h4) { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.15; }
 .step p { margin: 0; font-size: .95rem; line-height: 1.55; color: var(--ink-soft); }
 
 /* Rows: a title and its tag, then a sentence or two */
@@ -634,7 +646,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .row { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); align-content: start; gap: .45rem 2rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
 .row dt { display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; }
 .row-title { font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; line-height: 1.15; }
-.row dd { margin: 0; max-width: 42rem; font-size: .97rem; line-height: 1.55; color: var(--ink-soft); }
+.row dd { margin: 0; max-width: 42rem; font-size: .97rem; line-height: 1.55; color: var(--ink-soft); text-wrap: pretty; }
 .rows-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
 .rows-2 .row { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 760px) { .rows-2 { grid-template-columns: minmax(0, 1fr); } }
@@ -643,8 +655,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 /* A flow: boxes in a row, with a labeled arrow into each; a dashed arrow is a gate that starts shut */
 .flow { display: flex; align-items: stretch; }
 .flow-box { flex: 1 1 0; min-width: 0; padding: 1.1rem 1.2rem 1.15rem; background: var(--card); border: 1px solid var(--rule); border-radius: 3px; }
-.flow-box h3 { margin: 0 0 .6rem; font-family: var(--font-mono); font-weight: 500; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; }
-.flow-box ul { margin: 0; padding-left: 1rem; display: grid; gap: .3rem; font-size: .93rem; line-height: 1.45; }
+.flow-box :is(h3, h4) { margin: 0 0 .6rem; font-family: var(--font-mono); font-weight: 500; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; }
+.flow-box ul { margin: 0; padding-left: 1rem; display: grid; gap: .3rem; font-size: .93rem; line-height: 1.45; text-wrap: pretty; }
 .flow-box-home { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .flow-box-optional { background: transparent; border-style: dashed; border-color: var(--ink-soft); }
 .flow-arrow { position: relative; flex: 0 0 8rem; display: flex; align-items: center; justify-content: center; margin: 0; padding: 0 .85rem 0 .45rem; text-align: center; }
@@ -673,13 +685,139 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   text-transform: uppercase;
   color: var(--ink-soft);
 }
-@media (max-width: 760px) {
+@media (max-width: 58.75em) {
   .flow { flex-direction: column; }
   .flow-arrow { flex: 0 0 auto; min-height: 3.75rem; padding: .45rem 0 1rem; }
   .flow-arrow::before { left: 50%; right: auto; top: .25rem; bottom: .55rem; border-top: 0; border-left: 1px solid var(--ink-soft); }
   .flow-arrow-gate::before { border-left-style: dashed; }
   .flow-arrow::after { right: auto; left: 50%; top: auto; bottom: .6rem; transform: translateX(-50%) rotate(135deg); }
 }
+
+/* A product tour (build.py block_tour): named tabs right above one picture at a time, a caption under each.
+   The row of slides scrolls sideways and stops at each slide; site.js keeps the tabs in step with it. Every
+   picture has the same frame, so the page never shifts between slides. */
+.tour { display: grid; gap: 1.1rem; min-width: 0; }
+.tour-tabs { display: flex; flex-wrap: wrap; gap: 0 2rem; border-bottom: 1px solid var(--rule); }
+.tour-tab {
+  position: relative;
+  padding: .35rem 0 .8rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.tour-tab:hover { color: var(--ink); }
+.tour-tab[aria-selected="true"] { color: var(--ink); }
+.tour-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+}
+.tour-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.tour-track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.tour-track::-webkit-scrollbar { display: none; }
+.tour-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  scroll-margin-top: 4.5rem;
+}
+.tour-slide:focus-visible { outline: none; }
+.tour-slide:focus-visible img { outline: 2px solid var(--accent); outline-offset: -2px; }
+.tour-slide picture { display: block; }
+.tour-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--card);
+}
+.tour-caption { display: grid; justify-items: start; gap: .4rem; max-width: 44rem; }
+.tour-tag { margin: 0 0 .1rem; }
+.tour-headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.55rem, 3.2vw, 1.95rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.tour-caption p { margin: 0; font-size: 1.02rem; line-height: 1.55; color: var(--ink-soft); text-wrap: pretty; }
+/* Phones: the four tabs in two rows of two, all in sight */
+@media (max-width: 560px) {
+  .tour-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; border-bottom: 0; }
+  .tour-tab { padding: .5rem; border: 1px solid var(--rule); border-radius: 999px; text-align: center; font-size: .95rem; white-space: normal; }
+  .tour-tab[aria-selected="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); }
+  .tour-tab[aria-selected="true"]::after { display: none; }
+  .tour-tab:focus-visible { border-radius: 999px; }
+  .tour-slide { scroll-margin-top: 7.5rem; }
+}
+/* Small tablets and phones on their side get the phone pictures too (build.py SMALL_SCREEN), at a size that fits */
+@media (min-width: 561px) and (max-width: 760px) {
+  .tour-slide picture { max-width: 30rem; }
+}
+/* High-contrast modes replace the colors that mark the selected tab, so mark it with the system's own */
+@media (forced-colors: active) {
+  .tour-tab[aria-selected="true"] { color: Highlight; border-color: Highlight; }
+  .tour-tab[aria-selected="true"]::after { background: Highlight; }
+}
+
+/* A guide (build.py block_guide): detail folded under one bar until opened. site.js opens it for a link that
+   leads to it or into it. */
+.guide { display: grid; min-width: 0; }
+.guide > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .2rem 1.25rem;
+  padding: 1.05rem 1.25rem 1.1rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  cursor: pointer;
+  list-style: none;
+}
+.guide > summary::-webkit-details-marker { display: none; }
+.guide > summary::after {
+  content: "";
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: .6rem;
+  height: .6rem;
+  margin: 0 .4rem .3rem;
+  border-right: 1.5px solid var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  transform: rotate(45deg);
+}
+.guide[open] > summary::after { margin-bottom: -.3rem; transform: rotate(-135deg); }
+.guide > summary:hover { border-color: var(--accent); }
+.guide > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.guide-summary { font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; line-height: 1.15; }
+.guide-note { grid-column: 1; font-size: .95rem; line-height: 1.5; color: var(--ink-soft); }
+.guide-body { display: grid; gap: 3rem; padding-top: 2.25rem; }
+.guide[open] > .guide-body { padding: 2.25rem 0 .5rem 1.5rem; border-left: 2px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.guide-part { display: grid; gap: 1.25rem; min-width: 0; }
+.guide-part > .section-head { border-top-color: var(--rule); }
+@media (max-width: 560px) { .guide[open] > .guide-body { padding-left: 12px; } }
+
+/* A block of prose, such as where the app stands */
+.block-prose .biz-prose { font-size: 1.15rem; line-height: 1.55; text-wrap: pretty; }
 
 /* Preview builds only (build.py --preview): a note that the page isn't live */
 .preview-note {

@@ -1,0 +1,190 @@
+/* Proreta's product tour on palmulae.com: the look shared by its four drawings, tools/tour/*.html.
+   Drawn in Proreta's own look (the colors of its approved polish). Everyone and everything in them is made up.
+
+   Every drawing is one frame of the same size: 1040 x 640 CSS pixels, and 400 x 600 on phones (600 pixels wide or
+   less). On phones a drawing shows only the part that matters, at a size that stays readable: mark what to leave
+   out there with .no-phone, and what to show only there with .phone-only.
+   tools/render-tour.js renders each frame at twice its size, in light and dark.
+
+   Fonts: Inter if installed (the app itself uses the system's own), Charis SIL from tools/fonts (a revival of
+   Charter, which the app's serif list names). */
+
+@font-face {
+  font-family: "Charis SIL";
+  font-weight: 400;
+  src: url("../fonts/charis-sil-400.woff2") format("woff2");
+}
+
+:root {
+  --chrome: #f2f5f3; --stage: #ffffff; --raise: #e8eeeb; --ink: #132326; --ink2: #4b5d5f; --ink3: #5a6a6c;
+  --line: #dfe6e2; --sel-ink: #1c5a50; --primary: #1c5a50; --on-primary: #ffffff; --mine: #e4efec;
+  --ok-dot: #16a34a; --avatar: #dfe7e3; --avatar-ink: #3d4f51;
+  /* Circle colors: the ring around a face, and the circle's pill */
+  --family: #b45309; --close: #0e7490; --friends: #16a34a; --pro: #4b5d5f;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Iowan Old Style", "Charis SIL", Charter, "Palatino Linotype", Palatino, Georgia, serif;
+  --frame-h: 640px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --chrome: #121615; --stage: #171b1a; --raise: #232a27; --ink: #f2f5f3; --ink2: #b4bdb9; --ink3: #939d99;
+    --line: #262d2a; --sel-ink: #8fd3c3; --primary: #e8efec; --on-primary: #101211; --mine: #1c2a27;
+    --ok-dot: #34d399; --avatar: #2a312e; --avatar-ink: #c9d1cd;
+    --family: #f59e0b; --close: #22d3ee; --friends: #4ade80; --pro: #b4bdb9;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--chrome); }
+p, h2, h3, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+svg { flex: none; display: block; }
+.ic { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The frame */
+.app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: var(--frame-h);
+  overflow: hidden;
+  background: var(--chrome);
+  color: var(--ink);
+  font: 15px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+.phone-only { display: none; }
+
+/* Top bar */
+.top { flex: none; display: flex; align-items: center; gap: 10px; padding: 11px 22px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.word { font-family: var(--serif); font-size: 22px; font-weight: 500; letter-spacing: .005em; }
+.state { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 999px; font-size: 13.5px; color: var(--ink2); }
+.state i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok-dot); }
+.chipbtn { display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: 8px; background: var(--raise); font-size: 13.5px; font-weight: 500; }
+.iconbtn { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; color: var(--ink2); }
+
+/* The two panes: a conversation on the left, the briefing and its cards on the right */
+.panes { flex: 1; min-height: 0; display: grid; grid-template-columns: 492px minmax(0, 1fr); }
+.thread { min-height: 0; overflow: hidden; background: var(--stage); border-right: 1px solid var(--line); }
+.person { display: flex; align-items: center; gap: 14px; padding: 18px 26px 16px; border-bottom: 1px solid var(--line); }
+.person h2 { font-size: 19px; font-weight: 600; line-height: 1.3; }
+.person p { font-size: 13.5px; color: var(--ink2); }
+
+/* Faces: initials inside the ring of the person's circle */
+.av {
+  --ring: var(--friends);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--avatar);
+  color: var(--avatar-ink);
+  box-shadow: inset 0 0 0 2px var(--ring);
+  font-size: 15px;
+  font-weight: 600;
+}
+.av.sm { width: 34px; height: 34px; font-size: 12.5px; }
+.av.xs { width: 26px; height: 26px; font-size: 10.5px; box-shadow: inset 0 0 0 1.5px var(--ring); }
+.av.group { --ring: var(--line); border-radius: 12px; }
+.family { --ring: var(--family); --pill: var(--family); }
+.close { --ring: var(--close); --pill: var(--close); }
+.friends { --ring: var(--friends); --pill: var(--friends); }
+.pro { --ring: var(--pro); --pill: var(--pro); }
+.pill {
+  --pill: var(--friends);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pill) 14%, transparent);
+  color: var(--pill);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pill.family { --pill: var(--family); }
+.pill.close { --pill: var(--close); }
+.pill.friends { --pill: var(--friends); }
+.pill.pro { --pill: var(--pro); }
+
+/* Messages */
+.msgs { display: flex; flex-direction: column; gap: 5px; padding: 16px 26px 26px; }
+.day { margin: 6px 0 6px; text-align: center; font-size: 12.5px; color: var(--ink3); }
+.msg { position: relative; max-width: 80%; }
+.msg.out { align-self: flex-end; }
+.msg.in { align-self: flex-start; }
+.sender { margin: 4px 0 2px 8px; font-size: 12.5px; font-weight: 600; color: var(--ink2); }
+.bubble { padding: 10px 15px; border-radius: 16px; background: var(--raise); font-size: 15px; line-height: 1.45; }
+.out .bubble { background: var(--mine); }
+.subj { display: flex; align-items: center; gap: 7px; margin-bottom: 3px; font-size: 13px; font-weight: 600; color: var(--ink2); }
+.time { margin: 3px 8px 4px; font-size: 12px; color: var(--ink3); }
+.out .time { text-align: right; }
+.more-msgs { align-self: center; margin: 2px 0; padding: 3px 12px; border-radius: 999px; background: var(--raise); font-size: 12.5px; font-weight: 500; color: var(--ink2); }
+
+/* The briefing */
+.brief { min-height: 0; overflow: hidden; display: grid; align-content: start; gap: 16px; padding: 22px 28px 28px; }
+.greet { display: grid; gap: 3px; }
+.greet h2 { font-family: var(--serif); font-size: 23px; font-weight: 500; line-height: 1.25; }
+.meta { font-size: 13px; color: var(--ink3); }
+.lede { margin-top: 6px; font-family: var(--serif); font-size: 16.5px; line-height: 1.45; }
+.where { font-family: var(--sans); font-size: 12.5px; color: var(--ink3); white-space: nowrap; }
+
+/* A card */
+.card { position: relative; display: grid; gap: 12px; padding: 18px 20px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--stage); }
+.who { display: flex; align-items: center; gap: 10px; }
+.who b { font-size: 16.5px; font-weight: 600; }
+.kind { display: flex; align-items: center; gap: 8px; color: var(--sel-ink); font-size: 14px; font-weight: 600; }
+.wait { position: relative; display: flex; align-items: center; gap: 8px; color: var(--sel-ink); font-size: 14px; font-weight: 600; }
+.wait i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.said { font-family: var(--serif); font-size: 16.5px; line-height: 1.45; }
+.plan { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.plan svg { margin-top: 2px; color: var(--ink2); }
+.plan b { display: block; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.plan span { font-size: 13.5px; color: var(--ink2); }
+.draft { position: relative; display: grid; gap: 4px; padding: 12px 14px; border-radius: 10px; background: var(--raise); }
+.draft .label { font-size: 12.5px; font-weight: 600; color: var(--ink2); }
+.draft .text { font-size: 15px; line-height: 1.45; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.btn.sm { height: 30px; padding: 0 12px; font-size: 13.5px; }
+.btn.primary { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+.fine { font-size: 12.5px; color: var(--ink3); }
+/* A switch, such as Quiet while away */
+.switch { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 500; }
+.switch i { position: relative; width: 34px; height: 20px; border-radius: 999px; background: var(--line); }
+.switch i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--stage); box-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
+.switch.on i { background: var(--primary); }
+.switch.on i::after { left: 17px; background: var(--on-primary); }
+
+/* The small preview on the home page's card (briefing.html#preview): the briefing's card alone */
+.preview .app { height: auto; }
+.preview .thread, .preview .greet, .preview .fine { display: none; }
+.preview .panes { grid-template-columns: minmax(0, 1fr); }
+.preview .brief { padding: 24px 28px 30px; }
+
+/* Phones: one column, and only what the drawing is about */
+@media (max-width: 600px) {
+  :root { --frame-h: 600px; }
+  .no-phone { display: none !important; }
+  .phone-only { display: revert; }
+  .top { padding: 10px 16px; }
+  .state, .chipbtn { display: none; }
+  .panes { display: flex; flex-direction: column; }
+  .thread { flex: none; border-right: 0; border-bottom: 1px solid var(--line); }
+  .person { gap: 12px; padding: 12px 18px 11px; }
+  .person h2 { font-size: 17px; }
+  .av { width: 38px; height: 38px; font-size: 13.5px; }
+  .av.sm { width: 32px; height: 32px; font-size: 12px; }
+  .msgs { padding: 10px 18px 16px; }
+  .msg { max-width: 88%; }
+  .brief { flex: 1; padding: 16px 18px 20px; gap: 12px; }
+  .card { gap: 11px; padding: 15px 16px 14px; }
+  .actions .btn { padding: 0 12px; }
+}

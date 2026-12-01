@@ -71,8 +71,9 @@ IMAGE_KEYS = {
 }
 IMAGE_TYPES = (".webp", ".png", ".jpg", ".jpeg", ".avif")
 IMAGE_PATH_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*(?:/[a-z0-9][a-z0-9._-]*)*$")
-# A picture's "src_small" versions are shown on screens this wide or narrower.
-SMALL_SCREEN = 600
+# A picture's "src_small" versions are shown on screens this wide or narrower: phones, held either way,
+# and small tablets, where a wide drawing would shrink its words too far.
+SMALL_SCREEN = 760
 # Small labels that say whether something works yet, or what a requirement is. Each draws as a tag
 # whose CSS class is its key (tag-now, tag-progress, ...). The second text is what a legend says beside it.
 TAGS = {
@@ -83,9 +84,10 @@ TAGS = {
     "optional": ("Optional", "only if you want it"),
     "provisional": ("Provisional", "may change before release"),
     "built": ("Built in", "how the software works"),
-    "setup": ("Prototype setup", "the developer's own setup"),
+    "setup": ("Prototype setup", "how Proreta runs in private testing"),
 }
-ACTION_STYLES = ("primary", "secondary")
+# A primary or secondary action is a button; a link action is a quieter text link beside them.
+ACTION_STYLES = ("primary", "secondary", "link")
 # The kinds of block an app's page can carry after its opening, and each kind's own fields.
 BLOCK_COMMON = {"kind": True, "heading": True, "id": False, "title": False, "intro": False, "legend": False, "note": False}
 BLOCK_KINDS = {
@@ -95,7 +97,14 @@ BLOCK_KINDS = {
     "rows": {"items": True, "cols": False},
     "flow": {"items": True},
     "prose": {"paragraphs": True},
+    # A product tour: named tabs above one picture at a time, each with its own caption (see load_block_tour).
+    "tour": {"slides": True, "more": False},
+    # A guide folded under one summary line until opened; it holds blocks of the kinds above.
+    "guide": {"summary": True, "summary_note": False, "blocks": True},
 }
+# Kinds that can't go inside a guide.
+TOP_ONLY = ("tour", "guide")
+TOUR_SLIDE_KEYS = {"tab": True, "headline": True, "text": True, "tag": False, "image": True}
 ID_RE = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
 PRIVACY_KEYS = {
     "updated": True, "intro": True, "collects": True, "uses": True, "shares": True,
@@ -341,7 +350,7 @@ def load_businesses(path, site):
         b["status_label"] = need_str(raw, "status_label", where, required=False)
         b["status_note"] = need_str(raw, "status_note", where, required=False)
         b["blocks"] = load_blocks(raw.get("blocks"), where, b["slug"])
-        b["actions"] = load_actions(raw.get("actions"), where, {blk["id"] for blk in b["blocks"]})
+        b["actions"] = load_actions(raw.get("actions"), where, block_ids(b["blocks"]))
         out.append(b)
     return out
 
@@ -399,7 +408,7 @@ def load_actions(items, where, ids):
     link, or "#id" for one of the page's own blocks."""
     if items is None:
         return []
-    shape = '{"label": ..., "href": ..., "style": "primary" or "secondary"}'
+    shape = '{"label": ..., "href": ..., "style": "primary", "secondary" or "link"}'
     out = []
     for n, item in enumerate(load_list(items, where, "actions", shape), 1):
         w = f"{where}, actions {n}"
@@ -413,16 +422,28 @@ def load_actions(items, where, ids):
             check_url(href, w)
         style = need_str(item, "style", w, required=False) or "secondary"
         if style not in ACTION_STYLES:
-            raise BuildError(f"{w}: 'style' should be \"primary\" or \"secondary\".")
+            raise BuildError(f"{w}: 'style' should be \"primary\", \"secondary\" or \"link\".")
         out.append({"label": need_str(item, "label", w), "href": href, "style": style})
     return out
 
 
-def load_blocks(items, where, slug):
-    """The blocks of an app's page, in order, each a titled section of one kind (see BLOCK_KINDS)."""
+def block_ids(blocks):
+    """Every id a link on the page can point to: each block's, a guide's inner blocks', and a tour's slides'."""
+    ids = set()
+    for blk in blocks:
+        ids.add(blk["id"])
+        ids |= block_ids(blk.get("blocks", []))
+        ids |= {slide["id"] for slide in blk.get("slides", [])}
+    return ids
+
+
+def load_blocks(items, where, slug, ids=None, inside=False):
+    """The blocks of an app's page, in order, each a titled section of one kind (see BLOCK_KINDS). A guide's
+    blocks are read the same way, with `inside` set; ids are unique across the whole page."""
     if items is None:
         return []
-    out, ids = [], set()
+    out = []
+    ids = set() if ids is None else ids
     for n, raw in enumerate(load_list(items, where, "blocks", '{"kind": ..., "heading": ...}'), 1):
         w = f"{where}, blocks {n}"
         if not isinstance(raw, dict):
@@ -430,6 +451,8 @@ def load_blocks(items, where, slug):
         kind = raw.get("kind")
         if kind not in BLOCK_KINDS:
             raise BuildError(f"{w}: 'kind' should be one of {', '.join(BLOCK_KINDS)}.")
+        if inside and kind in TOP_ONLY:
+            raise BuildError(f"{w}: a {kind} can't go inside a guide.")
         check_keys(raw, {**BLOCK_COMMON, **BLOCK_KINDS[kind]}, w)
         blk = {"kind": kind, "heading": need_str(raw, "heading", w)}
         blk["id"] = need_str(raw, "id", w, required=False) or anchor(slug, blk["heading"])
@@ -445,8 +468,16 @@ def load_blocks(items, where, slug):
         if legend is not None and (not isinstance(legend, list) or not legend or not all(t in TAGS for t in legend)):
             raise BuildError(f"{w}: 'legend' should be a list of tags from {', '.join(TAGS)}.")
         blk["legend"] = legend or []
-        loader = globals()["load_block_" + kind]
-        loader(raw, blk, w, slug)
+        if kind == "guide":
+            blk["summary"] = need_str(raw, "summary", w)
+            blk["summary_note"] = need_str(raw, "summary_note", w, required=False)
+            blk["blocks"] = load_blocks(raw["blocks"], w, slug, ids=ids, inside=True)
+        else:
+            globals()["load_block_" + kind](raw, blk, w, slug)
+        for slide in blk.get("slides", []):
+            if slide["id"] in ids:
+                raise BuildError(f"{w}: the slide id '{slide['id']}' is already the id of another part of the page.")
+            ids.add(slide["id"])
         out.append(blk)
     return out
 
@@ -460,12 +491,43 @@ def load_block_figure(raw, blk, w, slug):
             check_keys(note, {"title": True, "text": True, "tag": False}, wn)
             blk["notes"].append({"title": need_str(note, "title", wn), "text": need_str(note, "text", wn),
                                  "tag": load_tag(note, wn)})
-    blk["more"] = None
-    if raw.get("more") is not None:
-        wm = f"{w}, more"
-        check_keys(raw["more"], {"summary": True, "image": True}, wm)
-        blk["more"] = {"summary": need_str(raw["more"], "summary", wm),
-                       "image": load_image(raw["more"]["image"], f"{wm}, image", slug)}
+    blk["more"] = load_more(raw, w, slug)
+
+
+def load_more(raw, w, slug):
+    """A picture folded under a line until opened: {"summary": ..., "image": {...}}."""
+    if raw.get("more") is None:
+        return None
+    wm = f"{w}, more"
+    check_keys(raw["more"], {"summary": True, "image": True}, wm)
+    return {"summary": need_str(raw["more"], "summary", wm), "image": load_image(raw["more"]["image"], f"{wm}, image", slug)}
+
+
+def load_block_tour(raw, blk, w, slug):
+    """A product tour: [{"tab", "headline", "text", "tag", "image"}]. Each slide's tab names it above the picture,
+    and its headline and text are the caption under it. Every slide's picture has the same frame, wide and small,
+    so moving between slides never shifts the page; each needs a "src_small" version cropped for phones."""
+    blk["slides"] = []
+    shape = '{"tab": ..., "headline": ..., "text": ..., "tag": ..., "image": {...}}'
+    items = load_list(raw["slides"], w, "slides", shape)
+    if not 2 <= len(items) <= 6:
+        raise BuildError(f"{w}: a tour has 2 to 6 slides.")
+    for k, item in enumerate(items, 1):
+        ws = f"{w}, slide {k}"
+        check_keys(item, TOUR_SLIDE_KEYS, ws)
+        image = load_image(item["image"], f"{ws}, image", slug)
+        if "src_small" not in image:
+            raise BuildError(f"{ws}, image: a tour's picture needs a 'src_small' version, cropped for phones.")
+        tab = need_str(item, "tab", ws)
+        blk["slides"].append({"id": f"{blk['id']}-{anchor(tab)}", "tab": tab,
+                              "headline": need_str(item, "headline", ws), "text": need_str(item, "text", ws),
+                              "tag": load_tag(item, ws), "image": image})
+    frames = {(s["image"]["width"], s["image"]["height"], s["image"]["small_width"], s["image"]["small_height"])
+              for s in blk["slides"]}
+    if len(frames) > 1:
+        raise BuildError(f"{w}: every slide's picture should have the same size, wide and small, so the tour keeps "
+                         f"one frame; found {', '.join(sorted(f'{a}x{b} and {c}x{d}' for a, b, c, d in frames))}.")
+    blk["more"] = load_more(raw, w, slug)
 
 
 def load_block_cards(raw, blk, w, slug):
@@ -654,6 +716,7 @@ class Builder:
         # Browsers may keep the stylesheet for a while (GitHub Pages says 10 minutes), so its link carries a
         # tag made from its contents: a changed stylesheet gets a new address and shows up at once.
         self.css_version = hashlib.sha256((STATIC / "assets" / "site.css").read_bytes()).hexdigest()[:10]
+        self.js_version = hashlib.sha256((STATIC / "assets" / "site.js").read_bytes()).hexdigest()[:10]
         today = date.today().year
         since = self.site["copyright_since"]
         self.year = str(since) if today <= since else f"{since}–{today}"
@@ -785,7 +848,8 @@ class Builder:
             buttons = []
             for a in b["actions"]:
                 href = a["href"] if a["href"].startswith("#") else esc(a["href"])
-                buttons.append(f'<a class="action action-{a["style"]}" href="{href}">{words(a["label"])}</a>')
+                cls = "action-link" if a["style"] == "link" else f'action action-{a["style"]}'
+                buttons.append(f'<a class="{cls}" href="{href}">{words(a["label"])}</a>')
             if b["url"]:
                 buttons.append(f'<a class="visit" href="{esc(b["url"])}">{esc(b["url_label"])}</a>')
             buttons += [f'<a href="{esc(url)}">{esc(label)}</a>' for label, url in b["links"]]
@@ -801,8 +865,12 @@ class Builder:
                 chip=self.biz_status(b), about=about, delivery=delivery, links=link_row,
                 figure=figure, blocks=blocks, features=features, sections=secs, legal=legal_row,
                 contact=esc(b["contact"]), fine_print=fine)
+            # The tour's tabs and the guide's links work better with site.js; the page works without it too.
+            script = ""
+            if any(blk["kind"] in TOP_ONLY for blk in b["blocks"]):
+                script = f'<script src="{links.root}assets/site.js?v={self.js_version}" defer></script>'
             self.page(here, title=f"{b['name']} · {self.site['name']}", description=b["description"], content=content,
-                      indexable=not b["unlisted"])
+                      indexable=not b["unlisted"], head_extra=script)
             if b["privacy"]:
                 self.business_privacy(b)
             if b["terms"]:
@@ -860,9 +928,10 @@ class Builder:
 
     # The blocks of an app's page ---------------------------------------------------------
 
-    def biz_block(self, b, blk, links):
+    def biz_block(self, b, blk, links, level=2):
+        """One block: its heading (h2, or h3 inside a guide), title, intro, legend, content and note."""
         w, bid = b["slug"], blk["id"]
-        parts = [f'    <div class="section-head"><h2 id="{bid}-h">{words(blk["heading"])}</h2></div>']
+        parts = [f'    <div class="section-head"><h{level} id="{bid}-h">{words(blk["heading"])}</h{level}></div>']
         if blk["title"]:
             parts.append(f'    <p class="block-title">{inline(blk["title"], w)}</p>')
         if blk["intro"]:
@@ -875,13 +944,15 @@ class Builder:
         # A picture comes first, so its legend sits under it, beside the notes that carry the tags.
         if legend and blk["kind"] != "figure":
             parts.append(legend)
-        parts.append(getattr(self, "block_" + blk["kind"])(b, blk, links, legend))
-        if blk["note"]:
-            parts.append(f'    <div class="prose block-note">\n{paragraphs(blk["note"], w, "      ")}\n    </div>')
-        return (f'  <section class="biz-section block block-{blk["kind"]}" id="{bid}" aria-labelledby="{bid}-h">\n'
+        parts.append(getattr(self, "block_" + blk["kind"])(b, blk, links, legend, level + 1))
+        # A tour places its note itself, right under the slides.
+        if blk["note"] and blk["kind"] != "tour":
+            parts.append(self.note(blk["note"], w))
+        cls = "biz-section" if level == 2 else "guide-part"
+        return (f'  <section class="{cls} block block-{blk["kind"]}" id="{bid}" aria-labelledby="{bid}-h">\n'
                 + "\n".join(parts) + "\n  </section>")
 
-    def block_figure(self, b, blk, links, legend=""):
+    def block_figure(self, b, blk, links, legend="", h=3):
         w = b["slug"]
         out = [self.figure(blk["image"], links, w, indent="    ", extra_class="shot-wide")]
         if legend:
@@ -890,16 +961,53 @@ class Builder:
             notes = []
             for n, note in enumerate(blk["notes"], 1):
                 notes.append(f'      <li class="note"><span class="note-n" aria-hidden="true">{n}</span>'
-                             f'<div><h3>{words(note["title"])}</h3><p>{inline(note["text"], w)}</p>'
+                             f'<div><h{h}>{words(note["title"])}</h{h}><p>{inline(note["text"], w)}</p>'
                              f'{tag(note["tag"])}</div></li>')
             out.append('    <ol class="notes" role="list">\n' + "\n".join(notes) + "\n    </ol>")
         if blk["more"]:
-            more = self.figure(blk["more"]["image"], links, w, indent="      ", lazy=True)
-            out.append(f'    <details class="more">\n      <summary>{words(blk["more"]["summary"])}</summary>\n'
-                       f'{more}\n    </details>')
+            out.append(self.more(blk["more"], links, w))
         return "\n".join(out)
 
-    def block_cards(self, b, blk, links, legend=""):
+    def note(self, note, w):
+        return f'    <div class="prose block-note">\n{paragraphs(note, w, "      ")}\n    </div>'
+
+    def more(self, more, links, w):
+        """A picture folded under a line until opened."""
+        pic = self.figure(more["image"], links, w, indent="      ", lazy=True)
+        return f'    <details class="more">\n      <summary>{words(more["summary"])}</summary>\n{pic}\n    </details>'
+
+    def block_tour(self, b, blk, links, legend="", h=3):
+        """Named tabs above a row of slides that swipe sideways, one in view at a time, each a picture with its
+        caption. The tabs are links to the slides, so it works without site.js; with it, they are real tabs that
+        follow the arrow keys and a swipe (site.js adds the roles and states)."""
+        w = b["slug"]
+        tabs, slides = [], []
+        for n, slide in enumerate(blk["slides"]):
+            sid = slide["id"]
+            tabs.append(f'<a class="tour-tab" id="{sid}-tab" href="#{sid}">{words(slide["tab"])}</a>')
+            label = f'<p class="tour-tag">{tag(slide["tag"])}</p>' if slide["tag"] else ""
+            pic = self.picture(slide["image"], links, indent="        ", lazy=n > 0)
+            slides.append(f'      <figure class="tour-slide" id="{sid}">\n{pic}\n'
+                          f'        <figcaption class="tour-caption">{label}<h{h} class="tour-headline">'
+                          f'{words(slide["headline"])}</h{h}><p>{inline(slide["text"], w)}</p></figcaption>\n'
+                          f'      </figure>')
+        out = [f'    <div class="tour" data-tour>\n      <nav class="tour-tabs" aria-label="{esc(blk["heading"])}">'
+               + "".join(tabs) + '</nav>\n      <div class="tour-track">\n' + "\n".join(slides) + "\n      </div>\n    </div>"]
+        if blk["note"]:
+            out.append(self.note(blk["note"], w))
+        if blk["more"]:
+            out.append(self.more(blk["more"], links, w))
+        return "\n".join(out)
+
+    def block_guide(self, b, blk, links, legend="", h=3):
+        """The guide's blocks, folded under one summary line until opened. site.js opens it when a link leads
+        to it or into it."""
+        note = f'<span class="guide-note">{inline(blk["summary_note"], b["slug"])}</span>' if blk["summary_note"] else ""
+        parts = "\n".join(self.biz_block(b, inner, links, level=h) for inner in blk["blocks"])
+        return (f'    <details class="guide">\n      <summary><span class="guide-summary">{words(blk["summary"])}</span>'
+                f'{note}</summary>\n      <div class="guide-body">\n{parts}\n      </div>\n    </details>')
+
+    def block_cards(self, b, blk, links, legend="", h=3):
         w = b["slug"]
         cards = []
         for item in blk["items"]:
@@ -908,20 +1016,20 @@ class Builder:
                 icon = f'<span class="feature-icon">{self.partials["icon-" + item["icon"] + ".svg"]}</span>'
             top = f'<p class="feature-tag">{tag(item["tag"])}</p>' if item["tag"] else ""
             text = f'<p>{inline(item["text"], w)}</p>' if item["text"] else ""
-            cards.append(f'      <li class="feature">{top}{icon}<h3>{words(item["title"])}</h3>{text}'
+            cards.append(f'      <li class="feature">{top}{icon}<h{h}>{words(item["title"])}</h{h}>{text}'
                          f'{points(item["points"], w)}</li>')
         cols = 2 if len(cards) in (1, 2, 4) else 3
         return f'    <ul class="features" role="list" style="--cols: {cols}">\n' + "\n".join(cards) + "\n    </ul>"
 
-    def block_steps(self, b, blk, links, legend=""):
+    def block_steps(self, b, blk, links, legend="", h=3):
         w = b["slug"]
         steps = []
         for n, item in enumerate(blk["items"], 1):
             steps.append(f'      <li class="step"><span class="step-n" aria-hidden="true">{n}</span>'
-                         f'<h3>{words(item["title"])}</h3><p>{inline(item["text"], w)}</p>{tag(item["tag"])}</li>')
+                         f'<h{h}>{words(item["title"])}</h{h}><p>{inline(item["text"], w)}</p>{tag(item["tag"])}</li>')
         return f'    <ol class="steps" role="list" style="--n: {len(steps)}">\n' + "\n".join(steps) + "\n    </ol>"
 
-    def block_rows(self, b, blk, links, legend=""):
+    def block_rows(self, b, blk, links, legend="", h=3):
         w = b["slug"]
         rows = []
         for item in blk["items"]:
@@ -929,7 +1037,7 @@ class Builder:
                         f'{tag(item["tag"])}</dt><dd>{inline(item["text"], w)}</dd></div>')
         return f'    <dl class="rows rows-{blk["cols"]}">\n' + "\n".join(rows) + "\n    </dl>"
 
-    def block_flow(self, b, blk, links, legend=""):
+    def block_flow(self, b, blk, links, legend="", h=3):
         w = b["slug"]
         out = []
         for box in blk["items"]:
@@ -938,10 +1046,10 @@ class Builder:
                 out.append(f'      <p class="flow-arrow{gate}"><span>{inline(box["via"], w)}</span></p>')
             style = f' flow-box-{box["style"]}' if box["style"] else ""
             items = "".join(f"<li>{inline(i, w)}</li>" for i in box["items"])
-            out.append(f'      <div class="flow-box{style}"><h3>{words(box["title"])}</h3><ul>{items}</ul></div>')
+            out.append(f'      <div class="flow-box{style}"><h{h}>{words(box["title"])}</h{h}><ul>{items}</ul></div>')
         return '    <div class="flow">\n' + "\n".join(out) + "\n    </div>"
 
-    def block_prose(self, b, blk, links, legend=""):
+    def block_prose(self, b, blk, links, legend="", h=3):
         return f'    <div class="prose biz-prose">\n{paragraphs(blk["paragraphs"], b["slug"], "      ")}\n    </div>'
 
     def biz_features(self, b, group):

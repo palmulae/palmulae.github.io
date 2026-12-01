@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- Tour slide 2, Follow-ups: "Remember to ask how it went."
+     A made-up friend's texts on Monday about her final job interview on Thursday, and Friday's morning briefing:
+     a small how-did-it-go card that brings back that detail with a check-in drafted on your device, above one of
+     the day's other cards folded to a line. On phones: her texts about the interview, the briefing's date, and the
+     card with the draft. Look and frame: tour.css. Rendered by tools/render-tour.js. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proreta tour: Follow-ups</title>
+<link rel="stylesheet" href="tour.css">
+<style>
+/* The day's other cards, folded to one line each, with a card's side padding so their contents line up with it */
+.others { display: grid; gap: 8px; }
+.others li { display: flex; align-items: center; gap: 10px; padding: 10px 20px; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; color: var(--ink2); }
+.others b { font-weight: 500; color: var(--ink); }
+.others .count { margin-left: auto; color: var(--ink3); }
+.others .chev { color: var(--ink3); }
+@media (max-width: 600px) {
+  .card .who { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <span class="brand">
+      <svg width="34" height="25" viewBox="2 5.5 30 22.5" aria-hidden="true"><path d="M9.4 19.6L5.2 27M13.1 19.8L8.9 27.2M16.8 19.8L12.6 27.2M20.5 19.8L16.3 27.2M24.2 19.6L20 27" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M6.8 15.6Q16 16.9 26.4 15.6C27 17 27 18.6 26.2 19.8Q16 21.4 8.8 20.4C6.8 19.9 5.8 18.2 5.3 16.6C4.5 14.2 3 12.3 2.5 10.2C2 8.2 3 6.2 4.9 6.5C6.2 6.7 6.3 8.3 5.3 8.5C4.7 8.6 4.4 9.4 4.9 10.6C5.5 12.2 6.2 13.8 6.8 15.6Z" fill="currentColor"/><path d="M25.6 17L31.4 18.5L25.6 20.2Z" fill="currentColor"/></svg>
+      <span class="word">Proreta</span>
+    </span>
+    <span class="state"><i></i>Up to date</span>
+    <span class="chipbtn"><svg class="ic" width="15" height="15" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4.5"/></svg>Approvals</span>
+    <span class="iconbtn"><svg class="ic" width="16" height="16" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+  </header>
+
+  <div class="panes">
+    <section class="thread">
+      <div class="person">
+        <span class="av friends">MB</span>
+        <div><h2>Maya Brennan</h2><p>Friends · iMessage</p></div>
+      </div>
+      <div class="msgs">
+        <p class="day no-phone">Mon, Nov 16</p>
+        <div class="msg in">
+          <div class="bubble">Guess what!</div>
+        </div>
+        <div class="msg in">
+          <div class="bubble">I got the final interview for the museum job! It's Thursday at 10.</div>
+          <p class="time"><span class="phone-only">Mon, Nov 16, </span>6:48 PM · iMessage</p>
+        </div>
+        <div class="msg out no-phone">
+          <div class="bubble">Maya, that's huge! You're going to be great. Good luck on Thursday!</div>
+          <p class="time">6:51 PM · iMessage</p>
+        </div>
+        <div class="msg in no-phone">
+          <div class="bubble">Thank you! Nervous but excited.</div>
+          <p class="time">6:53 PM · iMessage</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="brief">
+      <div class="greet">
+        <h2 class="no-phone">Good morning.</h2>
+        <p class="meta">Friday, Nov 20 · Brief from 8:00 AM</p>
+        <p class="lede no-phone">One friend had a big day yesterday, and you have two plans this weekend. <span class="where">(Written on your device)</span></p>
+      </div>
+      <article class="card">
+        <div class="who"><span class="av sm friends">MB</span><b>Maya Brennan</b><span class="pill friends">Friends</span></div>
+        <p class="kind"><svg class="ic" width="16" height="16" viewBox="0 0 24 24"><path d="M12 3.5c4.7 0 8.5 3.4 8.5 7.6s-3.8 7.6-8.5 7.6c-1 0-2-.2-2.9-.5L4.5 20l1.2-3.9c-1.4-1.3-2.2-3-2.2-5 0-4.2 3.8-7.6 8.5-7.6z"/></svg>How did it go?</p>
+        <p class="said">Maya's final interview for the museum job was yesterday.</p>
+        <div class="draft">
+          <p class="label">Drafted on your device</p>
+          <p class="text">Hi Maya! How did the interview go? Thinking of you!</p>
+        </div>
+        <div class="actions">
+          <span class="btn primary"><svg class="ic" width="15" height="15" viewBox="0 0 24 24"><rect x="7.5" y="2.5" width="9" height="13.5" rx="2"/><circle cx="12" cy="9.5" r="2"/><path d="M9.5 16v4.5h5V16"/></svg>Send</span>
+          <span class="btn">Edit</span>
+          <span class="btn">Not now</span>
+        </div>
+        <p class="fine no-phone">Sending asks for a touch of your key.</p>
+      </article>
+      <ul class="others no-phone">
+        <li><svg class="ic" width="16" height="16" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Plans this weekend</b><span class="count">2 on your calendar</span><svg class="ic chev" width="15" height="15" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></li>
+      </ul>
+    </section>
+  </div>
+</div>
+</body>
+</html>

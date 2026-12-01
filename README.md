@@ -11,12 +11,12 @@ script, and served free by GitHub Pages from the `docs/` folder of this branch.
 | `site/site.json` | The words on the home page (the headline, the sentence under it and the heading over the list of apps and businesses), the contact address and the dates on the privacy and terms pages. |
 | `site/businesses.json` | The apps and businesses, one entry each. The home page lists them as cards in one section, apps first, and leaves the section out while there are none. |
 | `site/templates/` | The page layouts. `partials/` holds the galley drawings, the card on the home page and the small icons. |
-| `site/static/` | Copied to the site as is: the stylesheet, the fonts with their licenses, the icons and the link-preview picture. |
+| `site/static/` | Copied to the site as is: the stylesheet, the fonts with their licenses, the icons, the link-preview picture and `assets/site.js`, the small script behind a page's product tour and setup guide (each works without it too). |
 | `site/examples/businesses.json` | A made-up app and a made-up business, used only for previews. |
 | `build.py` | Makes `docs/` from everything above. Python 3.9 or newer, nothing to install. |
 | `tools/render-images.js` | Redraws the icons and the link-preview picture. |
-| `tools/proreta-walkthrough.html`, `tools/render-walkthrough.js` | Proreta's walkthrough picture, drawn as a page with made-up people, and the script that turns it into the pictures on Proreta's page and card. |
-| `tools/fonts/` | Charis SIL, the walkthrough drawing's serif (SIL Open Font License, its text beside it). Only the drawing uses it; the site doesn't. |
+| `tools/tour/`, `tools/render-tour.js` | Proreta's product tour: four drawings with made-up people (`briefing.html`, `follow-ups.html`, `group-chats.html`, `travel.html`) that share one look and frame (`tour.css`), and the script that turns them into the pictures on Proreta's page and card. |
+| `tools/fonts/` | Charis SIL, the tour drawings' serif (SIL Open Font License, its text beside it). Only the drawings use it; the site doesn't. |
 | `docs/` | The finished site that GitHub Pages serves. Each build replaces it, so never edit it by hand. |
 
 ## Change something
@@ -37,6 +37,10 @@ A preview has a note at the top and links that work straight from the folder. It
 
 After changing the name, the headline, the sentence under it or the apps on the home page, redraw the
 pictures with `node tools/render-images.js` (needs Node and Playwright), then build again.
+
+After changing a drawing of Proreta's tour in `tools/tour/`, redraw it with
+`node tools/render-tour.js --only <slide>` (with no option it redraws them all, and slide one also draws the
+home page card's preview), copy any new sizes it prints into `site/businesses.json`, then build again.
 
 ## Add an app or business
 
@@ -107,7 +111,7 @@ Add an entry to `site/businesses.json`. Only the first five fields are required.
   `width` and `height` its size in pixels, `alt` what it shows for people who can't see it, and
   `caption` an optional line under it.
 - `features` adds groups of cards, each with a `heading` and `items`. A card has a `title`, a line of
-  `text` and an optional `icon`: `calendar`, `chip`, `circles`, `contact`, `globe-off`, `home`, `inbox`,
+  `text` and an optional `icon`: `calendar`, `chip`, `circles`, `computer`, `contact`, `globe-off`, `home`, `inbox`,
   `key`, `lock`, `mail`, `message`, `network`, `note`, `sparkle` or `stop`. The icons are the site's own
   drawings, in `site/templates/partials/icon-*.svg`; a new file there adds one. Use these, not other
   companies' logos, which need their owners' permission.
@@ -115,20 +119,31 @@ Add an entry to `site/businesses.json`. Only the first five fields are required.
   for trademark notes.
 - A page can open with a `headline`, the benefit in a big line, with the icon and name small above it.
   Then `about`, a `delivery` line on how people will get it, `status_label` and `status_note` (where it
-  stands, such as "Private prototype" and "Public release planned"), and `actions`: buttons as
+  stands, such as "In private testing" and "Open-source release planned"), and `actions`: buttons as
   `{ "label": ..., "href": ..., "style": "primary" }`, where `href` may be `#` and the id of a block.
-  Keep one `primary` button, the main next step; the rest are plain.
+  Keep one `primary` button, the main next step; the rest are plain, or `"style": "link"` for a quieter
+  text link beside it.
 - `blocks` are the titled sections after the opening, in order. Each has a `kind`, a `heading`, and
   optionally an `id`, a big `title`, an `intro`, a `legend` of tags and a `note` under it.
   - `figure`: an `image`, numbered `notes` that match numbers drawn on the picture, and `more`, a
     second picture behind a click (`{ "summary": ..., "image": ... }`). An image can have small-screen
-    versions for phones: `src_small`, `src_small_dark`, `small_width` and `small_height`.
+    versions for phones and small tablets (760 pixels wide or less): `src_small`, `src_small_dark`,
+    `small_width` and `small_height`.
   - `cards`: `items` with an `icon`, a `title`, `text` and `points`, short lines grouped by their tags.
   - `steps`: numbered `items`, each a `title` and `text`.
   - `rows`: `items`, each a `title`, `text` and an optional `tag`, in one column or two (`"cols": 2`).
   - `flow`: boxes with arrows between them, each with a `title`, `items`, the `via` label on the arrow
     into it, and a `style`: `home` (outlined) or `optional` (dashed, behind a dashed arrow).
   - `prose`: `paragraphs`.
+  - `tour`: named tabs right above one picture at a time, for a product tour. Each of its `slides` has a
+    `tab`, a `headline` and `text` for the caption under the picture, an optional `tag` (such as `planned`),
+    and an `image` with small-screen versions cropped for phones. Every slide's picture must be the same
+    size, wide and small. Visitors click a tab, swipe, or use the arrow keys; nothing moves on its own.
+    `more` works as in `figure`. A tour has two to six slides. A link to `#<block id>-<tab>`, with the tab's
+    name in lowercase and hyphens, such as `#walkthrough-morning-briefing`, opens it on that slide.
+  - `guide`: other blocks folded under one bar until opened, for detail most readers skip, such as setup
+    and requirements. It has a `summary` (the bar's words), an optional `summary_note` under them, and its
+    own `blocks` (any kind but `tour` and `guide`). A link to the guide's id, or to a block inside it, opens it.
   Tags say whether something works yet or what a requirement is: `now` (Working now), `progress`
   (In progress), `planned`, `required`, `optional`, `provisional`, `built` (Built in) and `setup`
   (Prototype setup).

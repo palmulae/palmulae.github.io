@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- Tour slide 4, Travel: "See who's nearby before you go."
+     A made-up close friend's texts from August, on moving into a place in Logan Square: come visit anytime, the
+     guest room is yours. Alongside, the morning briefing a week before a trip to Chicago: one trip card with the
+     two people you know there, each with a reason from your own history and a note drafted on your device to
+     change and send, and the Quiet while away switch at its foot. On phones: the trip card with both people and
+     their notes. Look and frame: tour.css. Rendered by tools/render-tour.js. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proreta tour: Travel</title>
+<link rel="stylesheet" href="tour.css">
+<style>
+/* The trip the card is about, on one line beside its tile, like a person's face and name; the city and its dates
+   share a baseline */
+.trip { display: flex; align-items: center; gap: 12px; }
+.trip .t { display: flex; align-items: baseline; gap: 12px; }
+.trip b { font-size: 16.5px; font-weight: 600; }
+.trip .when { font-size: 13.5px; color: var(--ink2); }
+.card > .kind { margin-bottom: -2px; }
+/* People you know there: the face beside the name and the reason, Send and Edit on the name's line, and below
+   them the note drafted for that person */
+.near { display: grid; gap: 12px; }
+.near li { display: grid; grid-template: "face name acts" auto "face why why" auto "note note note" auto / 34px minmax(0, 1fr) auto; column-gap: 12px; align-items: center; }
+.near .av { grid-area: face; }
+.near .name { grid-area: name; display: flex; align-items: center; gap: 10px; }
+.near .name b { font-size: 16.5px; font-weight: 600; }
+.near .why { grid-area: why; font-size: 13.5px; color: var(--ink2); }
+.near .draft { grid-area: note; margin-top: 6px; padding: 10px 14px; }
+.near .actions { grid-area: acts; }
+/* Quiet while away, at the foot of the card: the switch beside its name and what it does */
+.quiet { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: center; padding-top: 12px; border-top: 1px solid var(--line); }
+.quiet .switch { display: contents; }
+.quiet .switch i { grid-row: span 2; }
+.quiet .switch b { font-weight: 500; }
+/* In dark, the switch's knob is drawn light, so it reads as a switch that is off rather than an empty track */
+@media (prefers-color-scheme: dark) {
+  .quiet .switch i::after { background: var(--ink2); }
+}
+/* Phones: each face beside its name, and Send and Edit under the note, so each person ends on a row of buttons and
+   the two get a little more room between them */
+@media (max-width: 600px) {
+  .near { gap: 16px; }
+  .near li { grid-template: "face name" auto "face why" auto "note note" auto "acts acts" auto / 32px minmax(0, 1fr); }
+  .near .av { align-self: start; margin-top: 2px; }
+  .near .actions { margin-top: 8px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <span class="brand">
+      <svg width="34" height="25" viewBox="2 5.5 30 22.5" aria-hidden="true"><path d="M9.4 19.6L5.2 27M13.1 19.8L8.9 27.2M16.8 19.8L12.6 27.2M20.5 19.8L16.3 27.2M24.2 19.6L20 27" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M6.8 15.6Q16 16.9 26.4 15.6C27 17 27 18.6 26.2 19.8Q16 21.4 8.8 20.4C6.8 19.9 5.8 18.2 5.3 16.6C4.5 14.2 3 12.3 2.5 10.2C2 8.2 3 6.2 4.9 6.5C6.2 6.7 6.3 8.3 5.3 8.5C4.7 8.6 4.4 9.4 4.9 10.6C5.5 12.2 6.2 13.8 6.8 15.6Z" fill="currentColor"/><path d="M25.6 17L31.4 18.5L25.6 20.2Z" fill="currentColor"/></svg>
+      <span class="word">Proreta</span>
+    </span>
+    <span class="state"><i></i>Up to date</span>
+    <span class="chipbtn"><svg class="ic" width="15" height="15" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4.5"/></svg>Approvals</span>
+    <span class="iconbtn"><svg class="ic" width="16" height="16" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+  </header>
+
+  <div class="panes">
+    <section class="thread no-phone">
+      <div class="person">
+        <span class="av close">JR</span>
+        <div><h2>Jordan Reyes</h2><p>Close friends · iMessage</p></div>
+      </div>
+      <div class="msgs">
+        <p class="day">Sun, Aug 23</p>
+        <div class="msg in">
+          <div class="bubble">I finally moved into the place in Logan&nbsp;Square! Boxes everywhere.</div>
+          <p class="time">4:12 PM · iMessage</p>
+        </div>
+        <div class="msg out">
+          <div class="bubble">Congrats! I want to see it.</div>
+          <p class="time">4:15 PM · iMessage</p>
+        </div>
+        <div class="msg in">
+          <div class="bubble">Come visit anytime. The guest room is yours.</div>
+          <p class="time">4:16 PM · iMessage</p>
+        </div>
+        <div class="msg out">
+          <div class="bubble">I will, next time I'm in Chicago!</div>
+          <p class="time">4:20 PM · iMessage</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="brief">
+      <div class="greet no-phone">
+        <h2>Good morning.</h2>
+        <p class="meta">Thursday, Jan 14 · Brief from 8:00 AM</p>
+        <p class="lede">Chicago is a week out. Two friends live there. <span class="where">(Written on your device)</span></p>
+      </div>
+      <article class="card">
+        <div class="trip">
+          <span class="av sm group"><svg class="ic" width="17" height="17" viewBox="0 0 24 24"><path transform="rotate(45 12 12)" d="M12 2.5c.8 0 1.5.9 1.5 2v5.1l7.5 4.4v1.8l-7.5-2.4v4.4l2.3 1.7V21L12 20l-3.8 1v-1.5l2.3-1.7v-4.4L3 15.8V14l7.5-4.4V4.5c0-1.1.7-2 1.5-2z"/></svg></span>
+          <span class="t"><b>Chicago</b><span class="when">Thu, Jan 21 to Sun, Jan 24<span class="no-phone"> · From your calendar</span></span></span>
+        </div>
+        <p class="kind"><svg class="ic" width="16" height="16" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>People you know there</p>
+        <ul class="near">
+          <li>
+            <span class="av sm close">JR</span>
+            <p class="name"><b>Jordan Reyes</b><span class="pill close">Close friends</span></p>
+            <p class="why">Lives in Logan Square. Said &ldquo;come&nbsp;visit&nbsp;anytime&rdquo; in August.</p>
+            <div class="draft">
+              <p class="label">Drafted on your device</p>
+              <p class="text">Next time is here! I'm in Chicago Jan&nbsp;21&nbsp;to&nbsp;24.</p>
+            </div>
+            <div class="actions">
+              <span class="btn sm primary"><svg class="ic" width="15" height="15" viewBox="0 0 24 24"><rect x="7.5" y="2.5" width="9" height="13.5" rx="2"/><circle cx="12" cy="9.5" r="2"/><path d="M9.5 16v4.5h5V16"/></svg>Send</span>
+              <span class="btn sm">Edit</span>
+            </div>
+          </li>
+          <li>
+            <span class="av sm friends">PN</span>
+            <p class="name"><b>Priya Natarajan</b><span class="pill friends">Friends</span></p>
+            <p class="why">Moved to Chicago in June for a new job.</p>
+            <div class="draft">
+              <p class="label">Drafted on your device</p>
+              <p class="text">How's the new job? I'll be in town Jan&nbsp;21&nbsp;to&nbsp;24. Coffee?</p>
+            </div>
+            <div class="actions">
+              <span class="btn sm primary"><svg class="ic" width="15" height="15" viewBox="0 0 24 24"><rect x="7.5" y="2.5" width="9" height="13.5" rx="2"/><circle cx="12" cy="9.5" r="2"/><path d="M9.5 16v4.5h5V16"/></svg>Send</span>
+              <span class="btn sm">Edit</span>
+            </div>
+          </li>
+        </ul>
+        <div class="quiet no-phone">
+          <span class="switch"><i></i><b>Quiet while away</b></span>
+          <p class="fine">Shows only family, close friends, the trip's plans, and anything due.</p>
+        </div>
+      </article>
+    </section>
+  </div>
+</div>
+</body>
+</html>
