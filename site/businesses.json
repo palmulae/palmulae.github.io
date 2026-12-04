@@ -398,7 +398,7 @@
               {
                 "title": "A cloud AI",
                 "tag": "optional",
-                "text": "It can write drafts for the people you clear. Choose one, and reach it directly or through a service such as OpenRouter, which then sees what's sent too. It's off by default, and it needs an AI model on your own hardware, which reads each text first. The prototype's cloud AI is Claude, from Anthropic."
+                "text": "It can write drafts for the people you clear. Choose one, and reach it directly or through a service such as OpenRouter, which then sees what's sent too. It's off by default, and it needs an AI model on your own hardware, which reads each text first. The prototype uses both a cloud AI model and one on its own hardware."
               },
               {
                 "title": "A VPN",
@@ -475,7 +475,7 @@
         "note": "Want to hear when it's ready? Write to [info@palmulae.com](mailto:info@palmulae.com)."
       }
     ],
-    "fine_print": "Google, Gmail, and Google Calendar are trademarks of Google LLC. YubiKey is a registered trademark of Yubico AB. Apple, iMessage, iPhone, iCloud, Mac, Mac mini, Mac Studio, Touch ID, and Time Machine are trademarks of Apple Inc. Claude is a trademark of Anthropic, PBC. WhatsApp and Messenger are trademarks of Meta Platforms, Inc. OpenRouter is a trademark of OpenRouter, Inc.",
+    "fine_print": "Google, Gmail, and Google Calendar are trademarks of Google LLC. YubiKey is a registered trademark of Yubico AB. Apple, iMessage, iPhone, iCloud, Mac, Mac mini, Mac Studio, Touch ID, and Time Machine are trademarks of Apple Inc. WhatsApp and Messenger are trademarks of Meta Platforms, Inc. OpenRouter is a trademark of OpenRouter, Inc.",
     "privacy": {
       "updated": "November 27, 2026",
       "intro": "This policy covers Proreta, a private command center that reads its owner's own messages, email and calendar. Only its owner signs in to it, with the owner's own accounts.",
